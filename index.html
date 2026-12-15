@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!--
+  URDIENDO CAMINOS · ficha para el celular · Hiladoras (identidad «Punto de cruce»)
+  Link para los tags de este proyecto:  https://tusitio.com/urdiendo-caminos.html
+  Sube este archivo junto con sus fotos (todo en la misma carpeta del sitio).
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Urdiendo Caminos · Hiladoras</title>
+<!-- Fuentes de la guía «Punto de cruce». Cherry Swash viene de Google Fonts. Fenway Banner Variable y Helvetica son de Adobe Fonts / del sistema:
+     para usar Fenway pega aquí el <link> de tu proyecto web de Adobe Fonts (fonts.adobe.com → Web projects).
+     Mientras tanto los títulos se ven con Playfair Display y el cuerpo con Helvetica/Arial. -->
+<!-- <link rel="stylesheet" href="https://use.typekit.net/TU_KIT.css"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Swash&family=Playfair+Display:wght@700&display=swap">
+<style>
+/* Identidad visual «Punto de cruce»: rojo vino, ahuesado y negro, sobre fondo blanco.
+   Títulos: Fenway Banner Variable Bold · Subtítulos: Cherry Swash Regular · Cuerpo: Helvetica Regular / Italic Light. */
+:root {
+  --vino: #8E2646; --ahuesado: #F8E9DE; --negro: #000000; --blanco: #ffffff;
+  --f-title: 'Fenway Banner Variable', 'fenway-banner-variable', 'Playfair Display', Georgia, serif;
+  --f-sub: 'Cherry Swash', 'cherry-swash', Georgia, serif;
+  --f-text: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --m: 1.5rem;   /* margen lateral de toda la página */
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blanco); color: var(--negro); font: 400 .97rem/1.6 var(--f-text); -webkit-tap-highlight-color: transparent; }
+h1, h2, p, figure, dl, dd { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--vino); outline-offset: 3px; }
+main { max-width: 30rem; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); overflow-x: clip; }
+img, video { display: block; }
+
+/* Borde de punto cruz */
+.band { padding: 0 1rem; }
+.band svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+.band.top { padding-top: calc(1rem + env(safe-area-inset-top)); } .band.bot { padding-bottom: 1.2rem; }
+
+/* Rótulos encasillados: rectángulo vino con texto ahuesado y terminación en punta */
+.st, .label { display: inline-block; font: 400 .85rem/1.2 var(--f-sub); color: var(--ahuesado); background: var(--vino);
+  padding: .22rem .65rem .22rem 1.1rem; clip-path: polygon(.55rem 0, 100% 0, 100% 100%, .55rem 100%, 0 50%); }
+.label.inv { color: var(--vino); background: var(--ahuesado); }
+
+/* Portada: óvalo con las fotos del proceso */
+.portada { text-align: center; padding: 1.5rem var(--m) 0; }
+.oval { position: relative; display: block; margin: 0 auto; width: min(64vw, 17.5rem); aspect-ratio: 27.6 / 36.5;
+  animation: appear .9s cubic-bezier(.2,.7,.2,1) both; }
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease;
+  -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 55%, transparent 100%); }
+.slide.on { opacity: 1; }
+.slide.prenda { object-fit: contain; padding: 6%; }   /* solo cuando la foto de la prenda está recortada sobre blanco */
+.dib { position: absolute; inset: 0; display: grid; place-items: center; }
+.dib svg { width: 88%; height: auto; display: block; }
+@keyframes appear { from { opacity: 0; transform: scale(.82); filter: blur(16px); } }   /* la imagen se aclara */
+.nota { font: italic 300 .88rem/1.35 var(--f-text); color: var(--vino); min-height: 1.35em; margin-top: .4rem; }
+h1 { font: 700 2.1rem/1.05 var(--f-title); color: var(--vino); margin-top: 1.1rem; animation: rise .7s ease .5s both; }
+.est { font: italic 300 .95rem/1.4 var(--f-text); margin-top: .45rem; animation: rise .7s ease .65s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(.8rem); } }
+
+/* Ficha de la pieza: pieza, materiales y tejedora, lado a lado */
+.ficha { margin: 2rem var(--m) 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1rem; text-align: center; }
+.ficha dt { font: 400 .88rem/1.3 var(--f-sub); color: var(--vino); margin-bottom: .2rem; }
+.ficha dd { font: 400 .86rem/1.4 var(--f-text); }
+
+/* El hilo: trenza de dos hebras que se teje al bajar y va trayendo cada etapa */
+.hilo { position: relative; margin: 3rem var(--m) 0 calc(var(--m) - .25rem); padding-left: 2.3rem; }
+.trenza { position: absolute; left: 0; top: 0; width: 28px; pointer-events: none; overflow: visible; }
+.trenza path { fill: none; stroke: var(--vino); stroke-width: 1.4; stroke-linecap: round; opacity: .75; }
+.trenza path.h2 { opacity: .6; }
+.trenza circle { fill: var(--vino); stroke: var(--blanco); stroke-width: 4; paint-order: stroke; transform-box: fill-box; transform-origin: center; }
+.js .trenza circle { opacity: 0; }
+.js .trenza circle.on { animation: pop .45s ease forwards; }
+@keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+.blk { margin-bottom: 3.2rem; }
+.blk:last-child { margin-bottom: 0; }
+.js .blk { opacity: 0; transform: translateY(1rem); }
+.js .blk.visto { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+.et { display: flex; align-items: center; gap: .65rem; margin-bottom: .6rem; }
+.et h2 { font: 400 1.3rem/1.15 var(--f-sub); color: var(--vino); }
+.et .st { font-size: .78rem; padding: .2rem .55rem .2rem 1rem; }
+.blk p { max-width: 34ch; }
+.pending { font-style: italic; font-weight: 300; color: var(--vino); }
+
+/* Fotos dentro de cada etapa: enteras y centradas (tocar para verlas en grande) */
+.fotos { display: flex; justify-content: center; gap: .6rem; margin-top: 1.2rem; }
+.fotos button { display: block; min-width: 0; }
+.fotos img, .fotos video { display: block; width: 100%; height: auto; }
+/* una foto: entera y centrada */
+.fotos.n1 img, .fotos.n1 video { width: auto; max-width: 100%; max-height: 22rem; margin: 0 auto; }
+/* dos fotos: quedan a la misma altura (cada una ocupa el ancho que le corresponde según su forma), sin recortarse */
+.fotos.n2 button { flex: 1 1 0; }
+.fotos button { transition: opacity .25s; }
+@media (hover: hover) { .fotos button:hover, .tira button:hover { opacity: .85; } }
+
+/* Tejedora, decisiones y lo que se llevaron: siguen dentro del hilo, como cajas de color hasta el borde derecho */
+.caja { margin-right: calc(-1 * var(--m)); padding: 2rem var(--m) 2.1rem 1.4rem; }
+.blk.caja { margin-bottom: 0; }
+.blk + .caja { margin-top: .4rem; }
+.caja.vino { background: var(--vino); color: var(--ahuesado); }
+.caja.ahu { background: var(--ahuesado); color: var(--vino); }
+.caja.ahu + .caja.ahu { padding-top: .4rem; margin-top: 0; }
+.caja p { margin-top: .75rem; }
+.tj div { padding: .9rem 0 .1rem; }
+.tj div + div { border-top: 1px solid rgba(248,233,222,.3); margin-top: .9rem; }
+.tj b { display: block; font: 400 1.5rem/1.15 var(--f-sub); }
+.tj span { display: block; font: italic 300 .92rem/1.5 var(--f-text); margin-top: .3rem; max-width: 30ch; }
+.caja .chica { font: 400 .95rem/1.6 var(--f-text); color: var(--negro); }
+.caja .grande { font: 700 1.12rem/1.4 var(--f-title); }
+
+/* El proceso: tira sobre negro */
+.blk.fin { margin-top: 3rem; }
+.fin .tira { margin-right: calc(-1 * var(--m)); padding: 1rem var(--m) 0 0; scroll-padding: 0; }
+.tira { display: flex; align-items: center; gap: .7rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem var(--m) 0; scroll-padding: 0 var(--m); scrollbar-width: none; }
+.tira::-webkit-scrollbar { display: none; }
+.tira button { flex: none; scroll-snap-align: start; transition: opacity .25s; }
+.tira img, .tira video { height: 16rem; width: auto; max-width: 78vw; object-fit: contain; }
+
+/* Cierre */
+.cierre { margin: 3rem var(--m) 2.4rem; text-align: center; }
+.logo { display: block; width: 3.4rem; height: auto; margin: 0 auto; color: var(--vino); }
+.cierre .marca { font: 700 1.3rem/1.1 var(--f-title); color: var(--vino); margin-top: .5rem; }
+.cierre .sub { font: 400 1rem/1.2 var(--f-sub); color: var(--vino); margin-top: .1rem; }
+.cierre .inv { font: italic 300 .92rem/1.4 var(--f-text); margin: 1rem auto 0; max-width: 17rem; }
+
+/* Foto en grande */
+.visor { position: fixed; inset: 0; z-index: 50; background: #fff; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.visor[hidden] { display: none; }
+.visor-top { display: flex; justify-content: flex-end; padding: .75rem 1rem 0; }
+.visor-top button { font: 400 .95rem/1 var(--f-sub); color: var(--vino); padding: .6rem .4rem; min-height: 44px; }
+.visor-med { flex: 1; position: relative; display: grid; place-items: center; padding: 0 1rem; min-height: 0; }
+.visor-med img, .visor-med video { max-width: 100%; max-height: 100%; object-fit: contain; }
+.visor-nav { position: absolute; top: 0; bottom: 0; width: 35%; }
+.visor-nav.prev { left: 0; } .visor-nav.next { right: 0; }
+.visor-pie { padding: .9rem 1.4rem 1.6rem; text-align: center; font: italic 300 .9rem/1.45 var(--f-text); color: var(--vino); min-height: 4rem; }
+
+/* dibujos de tejido (cuando el grupo aún no tiene fotos) */
+.base { fill: var(--vino); } .knit { fill: url(#knit); }
+.fr { stroke: var(--vino); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.petal { fill: var(--ahuesado); stroke: rgba(0,0,0,.3); stroke-width: .8; } .pc { fill: var(--vino); }
+
+@media (prefers-reduced-motion: reduce) {
+  .oval, h1, .est { animation: none; }
+  .js .blk { opacity: 1; transform: none; } .js .trenza circle { opacity: 1; }
+  
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="knit" width="10" height="10" patternUnits="userSpaceOnUse">
+    <path d="M0 2 L5 8 L10 2" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.6"/>
+    <path d="M0 1 L5 7 L10 1" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+  </pattern></defs></svg>
+<main id="app"></main>
+
+<script>
+document.documentElement.classList.add('js');
+/* =========================================================
+   1) CONTENIDO  ← lo que se edita (igual que en la proyección)
+   Para sumar una foto del proceso: agrega { "src": "archivo.webp", "nota": "texto corto" } a "proceso"
+   (un video: { "video": "archivo.mp4", "nota": "...", "dur": segundos }; su imagen de portada va con el mismo nombre
+   terminado en -portada.webp, por ejemplo archivo-portada.webp, o se indica con "portada": "imagen.webp").
+   Con "etapa": 1, 2, 3 o 4 la foto también aparece dentro de esa etapa (máximo 2 por etapa).
+   "foto" es la prenda terminada: abre la portada y aparece en la etapa 4.
+   "fotoSobreBlanco": true si esa foto es la prenda recortada sobre fondo blanco (así se ve entera dentro del óvalo).
+   ========================================================= */
+const TIEMPO_IMAGEN = 5;   // segundos que se ve cada foto del proceso
+const ETAPAS = ['Encuentro', 'Hallazgo', 'Diseño y tejido', 'Resultado y devolución'];
+const A = {
+  "nombre": "Insertar nombre de la pieza",
+  "grupo": "Urdiendo Caminos",
+  "estudiantes": [
+    "Insertar nombre",
+    "Insertar nombre",
+    "Insertar nombre"
+  ],
+  "tejedoras": [
+    {
+      "n": "Insertar nombre",
+      "s": "Insertar texto."
+    }
+  ],
+  "etapas": [
+    "Insertar texto.",
+    "Insertar texto.",
+    "Insertar texto.",
+    "Insertar texto."
+  ],
+  "materiales": "Insertar texto.",
+  "decisiones": "Insertar texto.",
+  "aprendizaje": "Insertar texto.",
+  "proceso": [
+    {
+      "video": "urdiendo-proceso-1.mp4",
+      "nota": "",
+      "etapa": 1
+    },
+    {
+      "src": "urdiendo-proceso-2.webp",
+      "nota": "",
+      "etapa": 2
+    },
+    {
+      "video": "urdiendo-proceso-3.mp4",
+      "nota": ""
+    },
+    {
+      "src": "urdiendo-proceso-4.webp",
+      "nota": "",
+      "etapa": 2
+    },
+    {
+      "src": "urdiendo-proceso-5.webp",
+      "nota": "",
+      "etapa": 3
+    },
+    {
+      "video": "urdiendo-proceso-6.mp4",
+      "nota": "",
+      "etapa": 3
+    },
+    {
+      "src": "urdiendo-proceso-7.webp",
+      "nota": "",
+      "etapa": 4
+    }
+  ],
+  "foto": "urdiendo-prenda.webp"
+};
+
+/* =========================================================
+   2) CÓDIGO DE LA PÁGINA
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* Borde de punto cruz (# = puntada). Cada flor es una grilla de 9 × 9. */
+const MOTIVO = ['....#....', '..#.#.#..', '..##.##..', '.#..#..#.', '####.####', '.#..#..#.', '..##.##..', '..#.#.#..', '....#....'];
+function borde(el, n) {
+  const celda = 4, ancho = MOTIVO[0].length + 2; let r = '';
+  for (let t = 0; t < n; t++) MOTIVO.forEach((fila, y) => [...fila].forEach((c, x) => {
+    if (c === '#') r += `<rect x="${(t * ancho + x + 1) * celda}" y="${(y + 1) * celda}" width="${celda - .6}" height="${celda - .6}"/>`;
+  }));
+  el.innerHTML = `<svg viewBox="0 0 ${n * ancho * celda} ${(MOTIVO.length + 2) * celda}" fill="#8E2646" aria-hidden="true">${r}</svg>`;
+}
+function bordes() { const n = Math.max(4, Math.round(Math.min(innerWidth, 480) / 60)); document.querySelectorAll('.band').forEach(b => borde(b, n)); }
+
+/* Dibujo de ejemplo para los grupos que todavía no tienen fotos */
+const shape = d => `<path class="base" d="${d}"/><path class="knit" d="${d}"/>`;
+const flower = (x, y, s = 1) => {
+  let p = '';
+  for (let i = 0; i < 5; i++) { const a = i * 72 * Math.PI / 180 - Math.PI / 2; p += `<circle class="petal" cx="${(x + Math.cos(a) * 5 * s).toFixed(1)}" cy="${(y + Math.sin(a) * 5 * s).toFixed(1)}" r="${(4.2 * s).toFixed(1)}"/>`; }
+  return p + `<circle class="pc" cx="${x}" cy="${y}" r="${(2.6 * s).toFixed(1)}"/>`;
+};
+const DIBUJO = () => `<svg viewBox="0 40 160 120" role="img" aria-label="Dibujo de ${esc(A.nombre)}">`
+  + shape('M14 62 L66 56 L72 138 L24 146 Q12 148 11 136 Z') + shape('M146 62 L94 56 L88 138 L136 146 Q148 148 149 136 Z')
+  + '<path class="fr" d="M66 98 Q80 126 94 98"/>' + flower(80, 74, 1.1) + '</svg>';
+
+/* Marca Hiladoras */
+const LOGO = `<svg class="logo" viewBox="0 0 384 410" aria-hidden="true"><g fill="currentColor"><path d="M79 50 L105 50 L197 376 L187 376Z M305 50 L279 50 L187 376 L197 376Z M185 50H199V376L192 392L185 376Z"/><path d="M22 50 C22 34 62 33 118 40 L118 53 C84 49 52 47 38 60 C28 60 22 56 22 50Z M136 52 C136 36 172 36 192 41 C212 36 248 36 248 52 C236 46 214 47 192 53 C170 47 148 46 136 52Z M362 50 C362 34 322 33 266 40 L266 53 C300 49 332 47 346 60 C356 60 362 56 362 50Z"/></g><path d="M72 138 L142 90 M162 134 L224 92 M250 136 L308 94" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>`;
+
+const proceso = (A.proceso || []).filter(p => p && (p.src || p.video));
+const prenda = A.foto ? { src: A.foto, nota: A.nombre, prenda: true } : null;
+const P = (prenda ? [prenda] : []).concat(proceso);
+const tj = A.tejedoras || [], et = A.etapas || [];
+const hay = v => v && String(v).trim();
+const pend = '<p class="pending">Por completar con el grupo.</p>';
+
+/* Qué fotos van dentro de cada etapa */
+function porEtapa() {
+  const s = [[], [], [], []];
+  proceso.forEach(p => { const i = +p.etapa - 1; if (i >= 0 && i < 4) s[i].push(p); });
+  if (prenda) s[3].push(prenda);
+  return s.map(l => l.slice(0, 2));
+}
+/* Portada de cada video: "portada" en los datos, o la imagen con el mismo nombre terminada en -portada.webp */
+const tapa = p => p.portada || p.video.replace(/\.\w+$/, '-portada.webp');
+const media = p => p.video
+  ? `<video src="${esc(p.video)}#t=0.1" poster="${esc(tapa(p))}" muted loop playsinline preload="metadata"></video>`
+  : `<img src="${esc(p.src)}" alt="${esc(p.nota || '')}" loading="lazy">`;
+const boton = p => `<button type="button" data-ver="${P.indexOf(p)}" class="${p.prenda ? 'prenda' : ''}" aria-label="Ver en grande${p.nota ? ': ' + esc(p.nota) : ''}">${media(p)}</button>`;
+
+function pantalla() {
+  document.title = `${A.grupo} · Hiladoras`;
+  const S = porEtapa();
+  const n = tj.length > 1 ? 'Tejedoras' : 'Tejedora';
+  const bloques = ETAPAS.map((nom, i) => `<div class="et"><span class="st">0${i + 1}</span><h2>${esc(nom)}</h2></div>${et[i] ? `<p>${esc(et[i])}</p>` : pend}`
+    + (S[i].length ? `<div class="fotos n${S[i].length}">${S[i].map(boton).join('')}</div>` : ''));
+  const ficha = [['Pieza', A.nombre], ['Materiales', A.materiales], [n, tj.map(w => w.n).join(', ')]].filter(f => hay(f[1]));
+  const portada = P.length
+    ? P.map((p, i) => p.video
+        ? `<video class="slide${i ? '' : ' on'}" src="${esc(p.video)}" poster="${esc(tapa(p))}" muted loop playsinline preload="metadata" aria-label="${esc(p.nota || '')}"></video>`
+        : `<img class="slide${i ? '' : ' on'}${p.prenda && A.fotoSobreBlanco ? ' prenda' : ''}" src="${esc(p.src)}" alt="${esc(p.nota || '')}">`).join('')
+    : `<div class="dib">${DIBUJO()}</div>`;
+
+  app.innerHTML = `
+    <div class="band top" aria-hidden="true"></div>
+    <header class="portada">
+      <button class="oval" id="oval" type="button" aria-label="Ver la siguiente foto">${portada}</button>
+      <p class="nota" id="nota">${esc(P.length ? (P[0].nota || '') : A.nombre)}</p>
+      <h1>${esc(A.grupo)}</h1>
+      <p class="est">${(A.estudiantes || []).map(esc).join(' · ')}</p>
+    </header>
+    ${ficha.length ? `<dl class="ficha">${ficha.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>` : ''}
+    <section class="hilo" id="hilo" aria-label="La historia de ${esc(A.grupo)}">
+      <svg class="trenza" id="trenza" aria-hidden="true"></svg>
+      ${bloques.map(b => `<div class="blk">${b}</div>`).join('')}
+      ${tj.length ? `<div class="blk caja vino">
+        <span class="label inv">${n} · habilidad especial</span>
+        <div class="tj">${tj.map(w => `<div><b>${esc(w.n)}</b>${w.s ? `<span>${esc(w.s)}</span>` : ''}</div>`).join('')}</div>
+      </div>` : ''}
+      ${hay(A.decisiones) ? `<div class="blk caja ahu"><span class="label">Decisiones</span><p class="chica">${esc(A.decisiones)}</p></div>` : ''}
+      ${hay(A.aprendizaje) ? `<div class="blk caja ahu"><span class="label">Lo que se llevaron</span><p class="grande">${esc(A.aprendizaje)}</p></div>` : ''}
+      ${P.length > 2 ? `<div class="blk fin"><span class="label">El proceso</span>
+        <div class="tira" aria-label="Fotos del proceso">${P.map(boton).join('')}</div>
+      </div>` : ''}
+    </section>
+    <footer class="cierre">
+      ${LOGO}<p class="marca">Hiladoras</p><p class="sub">La colaboración</p>
+      <p class="inv">Acerca el celular a otro accesorio para ver su historia.</p>
+    </footer>
+    <div class="band bot" aria-hidden="true"></div>
+    <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
+      <div class="visor-top"><button type="button" id="cerrar">Cerrar</button></div>
+      <div class="visor-med" id="visor-med"></div>
+      <p class="visor-pie" id="visor-pie"></p>
+    </div>`;
+  bordes(); carrusel(); hilo(); visor(); videos();
+}
+
+/* Fotos del proceso: se pasan una tras otra (cada una dura TIEMPO_IMAGEN, o su "dur"); tocar la foto avanza */
+function carrusel() {
+  const sl = [...document.querySelectorAll('#oval .slide')], nota = $('#nota'); if (!sl.length) return;
+  let k = 0, t;
+  const mostrar = n => {
+    k = n; sl.forEach((e, i) => {
+      e.classList.toggle('on', i === k);
+      if (e.tagName === 'VIDEO') { if (i === k) { e.currentTime = 0; e.play().catch(() => {}); } else setTimeout(() => { if (!e.classList.contains('on')) e.pause(); }, 1400); }
+    });
+    nota.textContent = P[k].nota || '';
+  };
+  const seguir = () => { clearTimeout(t); if (quieto || sl.length < 2) return; t = setTimeout(() => { mostrar((k + 1) % sl.length); seguir(); }, (P[k].dur || TIEMPO_IMAGEN) * 1000); };
+  $('#oval').addEventListener('click', () => { if (sl.length > 1) { mostrar((k + 1) % sl.length); seguir(); } });
+  if (sl[0].tagName === 'VIDEO' && !quieto) sl[0].play().catch(() => {});
+  seguir();
+}
+
+/* Los videos de las etapas y del proceso solo corren mientras se ven */
+function videos() {
+  if (!('IntersectionObserver' in window) || quieto) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .4 });
+  document.querySelectorAll('.fotos video, .tira video').forEach(v => io.observe(v));
+}
+
+/* Trenza de dos hebras que se cruzan (la que va por debajo se corta un instante), como en la proyección.
+   Se va tejiendo hacia abajo con el scroll y, a su paso, aparece cada bloque con su punto. */
+function hilo() {
+  const cont = $('#hilo'), svg = $('#trenza'), blks = [...cont.querySelectorAll('.blk')];
+  let H = 0, dots = [], cy = [];
+  function construir() {
+    const cx = 14, Am = 4.5, per = 44, paso = 2;
+    cy = blks.map(e => { const r = e.querySelector('.st, .label'); return e.offsetTop + (r ? r.getBoundingClientRect().top - e.getBoundingClientRect().top + r.offsetHeight / 2 : 14); });
+    H = Math.ceil((cont.offsetHeight + 6) / (per / 2)) * (per / 2);   // baja hasta el final y termina justo donde las hebras se juntan
+    let a = '', b = '', ca = false, cb = false;
+    for (let y = 0; y <= H; y += paso) {
+      const o = Am * Math.sin(2 * Math.PI * y / per), k = Math.round(y / (per / 2));
+      const cerca = k > 0 && k * per / 2 < H && Math.abs(y - k * per / 2) < paso * 1.6;   // en las puntas las dos hebras se juntan
+      if (cerca && k % 2 === 1) ca = false; else { a += `${ca ? 'L' : 'M'}${(cx + o).toFixed(1)} ${y}`; ca = true; }
+      if (cerca && k % 2 === 0) cb = false; else { b += `${cb ? 'L' : 'M'}${(cx - o).toFixed(1)} ${y}`; cb = true; }
+    }
+    svg.setAttribute('viewBox', `0 0 28 ${H}`); svg.style.height = H + 'px';
+    svg.innerHTML = `<path d="${a}"/><path class="h2" d="${b}"/>` + cy.concat(H - 12).map(y => `<circle cx="14" cy="${y}" r="4.5"/>`).join('');   // el último punto cierra la trenza, como el inicio pero al revés
+    dots = [...svg.querySelectorAll('circle')];
+    actualizar();
+  }
+  let pend = false;
+  function actualizar() {
+    pend = false;
+    const y = quieto ? H : Math.min(Math.max(innerHeight * .86 - cont.getBoundingClientRect().top, 0), H);   // hasta dónde llegó el hilo
+    svg.style.clipPath = `inset(0 0 ${Math.max(H - y, 0)}px 0)`;
+    blks.forEach((e, i) => { if (y > cy[i] - 8) { e.classList.add('visto'); dots[i] && dots[i].classList.add('on'); } });
+    if (y >= H - 16 && dots.length) dots[dots.length - 1].classList.add('on');
+  }
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(actualizar); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', () => { bordes(); construir(); });
+  document.fonts && document.fonts.ready.then(construir);
+  addEventListener('load', construir);
+  const forma = (el, w, h) => { if (w && h && el.closest('.n2')) el.closest('button').style.flexGrow = (w / h).toFixed(3); };
+  document.querySelectorAll('.fotos img').forEach(im => {
+    if (im.complete) forma(im, im.naturalWidth, im.naturalHeight);
+    im.addEventListener('load', () => { forma(im, im.naturalWidth, im.naturalHeight); construir(); }, { once: true });
+  });
+  document.querySelectorAll('.fotos video').forEach(v => v.addEventListener('loadedmetadata', () => { forma(v, v.videoWidth, v.videoHeight); construir(); }, { once: true }));
+  construir();
+}
+
+/* Foto en grande: tocar a los lados o deslizar para pasar */
+function visor() {
+  const v = $('#visor'), med = $('#visor-med'), pie = $('#visor-pie'); let k = 0, x0 = null, antes = null, bloq = false;
+  const pintar = () => {
+    const p = P[k];
+    med.innerHTML = (p.video ? `<video src="${esc(p.video)}" poster="${esc(tapa(p))}" muted loop playsinline ${quieto ? '' : 'autoplay'} controls></video>` : `<img src="${esc(p.src)}" alt="${esc(p.nota || '')}">`)
+      + (P.length > 1 ? '<button class="visor-nav prev" type="button" aria-label="Anterior"></button><button class="visor-nav next" type="button" aria-label="Siguiente"></button>' : '');
+    pie.textContent = p.nota || '';
+    const pr = med.querySelector('.prev'), nx = med.querySelector('.next');
+    if (pr) { pr.onclick = () => { if (!bloq) ir(-1); }; nx.onclick = () => { if (!bloq) ir(1); }; }
+  };
+  const ir = d => { k = (k + d + P.length) % P.length; pintar(); };
+  const abrir = i => { k = i; antes = document.activeElement; document.querySelectorAll('video').forEach(x => x.pause()); v.hidden = false; document.body.style.overflow = 'hidden'; pintar(); $('#cerrar').focus(); };
+  const cerrar = () => { v.hidden = true; med.innerHTML = ''; document.body.style.overflow = ''; antes && antes.focus(); };
+  $('#cerrar').onclick = cerrar;
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (b) abrir(+b.dataset.ver); });
+  addEventListener('keydown', e => { if (v.hidden) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowRight') ir(1); if (e.key === 'ArrowLeft') ir(-1); });
+  v.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  v.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50 && P.length > 1) { bloq = true; setTimeout(() => { bloq = false; }, 80); ir(dx < 0 ? 1 : -1); } });
+}
+
+pantalla();
+</script>
+</body>
+</html>
